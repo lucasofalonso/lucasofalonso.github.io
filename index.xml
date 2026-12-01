@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Lucas Alonso | Blog</title>
+<link>https://lucasofalonso.github.io/</link>
+<atom:link href="https://lucasofalonso.github.io/index.xml" rel="self" type="application/rss+xml"/>
+<description>Blog sobre matemática, física e machine learning</description>
+<generator>quarto-1.10.20</generator>
+<lastBuildDate>Tue, 01 Dec 2026 03:00:00 GMT</lastBuildDate>
+<item>
+  <title>Teoria de Probabilidades para ML</title>
+  <dc:creator>Lucas Alonso</dc:creator>
+  <link>https://lucasofalonso.github.io/posts/teoria-de-probabilidades-para-ml/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<section id="espaço-amostral-eventos-e-variáveis-aleatórias" class="level2">
+<h2 class="anchored" data-anchor-id="espaço-amostral-eventos-e-variáveis-aleatórias">Espaço amostral, eventos e variáveis aleatórias</h2>
+<p>Antes de trabalhar com distribuições, vale separar os objetos que aparecem em uma pergunta de probabilidade. Qual é o resultado do experimento? Qual evento nos interessa? Como atribuímos uma probabilidade a esse evento? E o que muda quando representamos os resultados por números?</p>
+<p>Vamos acompanhar essas perguntas em um único exemplo: dois lançamentos de uma moeda. Usaremos <strong>H</strong> para cara e <strong>T</strong> para coroa, preservando a ordem dos lançamentos. Assim, <strong>HT</strong> significa cara no primeiro lançamento e coroa no segundo.</p>
+<section id="o-espaço-amostral-reúne-os-resultados-possíveis" class="level3">
+<h3 class="anchored" data-anchor-id="o-espaço-amostral-reúne-os-resultados-possíveis">O espaço amostral reúne os resultados possíveis</h3>
+<p>O <strong>espaço amostral</strong>, representado por <img src="https://latex.codecogs.com/png.latex?%5COmega">, é o conjunto dos resultados possíveis do experimento. Para os dois lançamentos,</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5COmega%20=%20%5C%7BHH,%20HT,%20TH,%20TT%5C%7D.%0A"></p>
+<p>Cada elemento <img src="https://latex.codecogs.com/png.latex?%5Comega%5Cin%5COmega"> é um <strong>resultado elementar</strong>, também chamado de <em>outcome</em>. Por exemplo, podemos observar <img src="https://latex.codecogs.com/png.latex?%5Comega=HT">.</p>
+<p>É útil distinguir o resultado <img src="https://latex.codecogs.com/png.latex?HT"> do conjunto <img src="https://latex.codecogs.com/png.latex?%5C%7BHT%5C%7D">. O primeiro é um elemento de <img src="https://latex.codecogs.com/png.latex?%5COmega">; o segundo é o subconjunto que contém apenas esse resultado. Essa distinção aparecerá quando atribuirmos probabilidades aos eventos.</p>
+</section>
+<section id="um-evento-seleciona-resultados-do-espaço-amostral" class="level3">
+<h3 class="anchored" data-anchor-id="um-evento-seleciona-resultados-do-espaço-amostral">Um evento seleciona resultados do espaço amostral</h3>
+<p>Um <strong>evento</strong> é um conjunto de resultados do experimento. A pergunta “saiu exatamente uma cara?” corresponde ao evento</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AE%20=%20%5C%7BHT,%20TH%5C%7D.%0A"></p>
+<p>Se o resultado observado pertence a <img src="https://latex.codecogs.com/png.latex?E">, dizemos que o evento ocorreu. Tanto <img src="https://latex.codecogs.com/png.latex?HT"> quanto <img src="https://latex.codecogs.com/png.latex?TH"> respondem “sim” à mesma pergunta, embora sejam resultados diferentes.</p>
+<p>A coleção de eventos admissíveis é representada por <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20F">. No nosso exemplo finito, podemos admitir todos os subconjuntos de <img src="https://latex.codecogs.com/png.latex?%5COmega">:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cmathcal%20F%20=%202%5E%5COmega.%0A"></p>
+<p>Portanto, <img src="https://latex.codecogs.com/png.latex?%5Comega%5Cin%5COmega">, enquanto <img src="https://latex.codecogs.com/png.latex?E%5Csubseteq%5COmega"> e <img src="https://latex.codecogs.com/png.latex?E%5Cin%5Cmathcal%20F">. O espaço amostral contém resultados; <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20F"> reúne os eventos aos quais podemos atribuir probabilidades.</p>
+<p>Em geral, <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20F"> é uma <strong><img src="https://latex.codecogs.com/png.latex?%5Csigma">-álgebra</strong>: contém <img src="https://latex.codecogs.com/png.latex?%5COmega"> e é fechada para complementos e uniões enumeráveis. Aqui, a escolha <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20F=2%5E%5COmega"> já satisfaz essas condições.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Uma palavra muda o evento">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Uma palavra muda o evento
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>“Exatamente uma cara” corresponde a <img src="https://latex.codecogs.com/png.latex?%5C%7BHT,TH%5C%7D">. Já “pelo menos uma cara” corresponde a <img src="https://latex.codecogs.com/png.latex?%5C%7BHH,HT,TH%5C%7D">, pois inclui o resultado com duas caras.</p>
+</div>
+</div>
+</section>
+<section id="a-medida-de-probabilidade-atribui-números-aos-eventos" class="level3">
+<h3 class="anchored" data-anchor-id="a-medida-de-probabilidade-atribui-números-aos-eventos">A medida de probabilidade atribui números aos eventos</h3>
+<p>Até aqui, descrevemos os resultados e os eventos. Falta especificar suas probabilidades. Para isso, introduzimos uma <strong>medida de probabilidade</strong>:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AP:%5Cmathcal%20F%5Clongrightarrow%5B0,1%5D.%0A"></p>
+<p>Ela atribui uma probabilidade a cada evento admissível, com <img src="https://latex.codecogs.com/png.latex?P(%5COmega)=1">, probabilidades não negativas e aditividade enumerável para eventos disjuntos.</p>
+<p>Essas probabilidades dependem do modelo adotado. Vamos assumir uma moeda justa e lançamentos independentes. Sob essas hipóteses, os quatro resultados elementares são equiprováveis:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AP(%5C%7BHH%5C%7D)=P(%5C%7BHT%5C%7D)=P(%5C%7BTH%5C%7D)=P(%5C%7BTT%5C%7D)=%5Cfrac14.%0A"></p>
+<p>O uso das chaves explicita que <img src="https://latex.codecogs.com/png.latex?P"> recebe um evento, mesmo quando esse evento contém apenas um resultado.</p>
+<p>Como <img src="https://latex.codecogs.com/png.latex?%5C%7BHT%5C%7D"> e <img src="https://latex.codecogs.com/png.latex?%5C%7BTH%5C%7D"> são disjuntos, a probabilidade de exatamente uma cara é</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0AP(E)%0A&amp;=P(%5C%7BHT,TH%5C%7D)%5C%5C%0A&amp;=P(%5C%7BHT%5C%7D)+P(%5C%7BTH%5C%7D)%5C%5C%0A&amp;=%5Cfrac14+%5Cfrac14=%5Cfrac12.%0A%5Cend%7Baligned%7D%0A"></p>
+<p>Os três objetos <img src="https://latex.codecogs.com/png.latex?%5COmega">, <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20F"> e <img src="https://latex.codecogs.com/png.latex?P"> formam o <strong>espaço de probabilidade</strong> <img src="https://latex.codecogs.com/png.latex?(%5COmega,%5Cmathcal%20F,P)">.</p>
+</section>
+<section id="a-variável-aleatória-associa-números-aos-resultados" class="level3">
+<h3 class="anchored" data-anchor-id="a-variável-aleatória-associa-números-aos-resultados">A variável aleatória associa números aos resultados</h3>
+<p>Suponha agora que queremos registrar apenas o <strong>número de caras</strong>. Definimos uma variável aleatória real <img src="https://latex.codecogs.com/png.latex?X">, isto é, uma função</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AX:%5COmega%5Clongrightarrow%5Cmathbb%20R.%0A"></p>
+<p>A regra escolhida é contar as caras de cada resultado:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Resultado <img src="https://latex.codecogs.com/png.latex?%5Comega"></th>
+<th style="text-align: right;">Valor <img src="https://latex.codecogs.com/png.latex?X(%5Comega)"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img src="https://latex.codecogs.com/png.latex?HH"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?2"></td>
+</tr>
+<tr class="even">
+<td><img src="https://latex.codecogs.com/png.latex?HT"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?1"></td>
+</tr>
+<tr class="odd">
+<td><img src="https://latex.codecogs.com/png.latex?TH"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?1"></td>
+</tr>
+<tr class="even">
+<td><img src="https://latex.codecogs.com/png.latex?TT"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?0"></td>
+</tr>
+</tbody>
+</table>
+<p>Uma vez definida, essa regra é determinística: <img src="https://latex.codecogs.com/png.latex?X(HT)"> sempre vale <img src="https://latex.codecogs.com/png.latex?1">. Antes de realizar o experimento, porém, não sabemos qual resultado <img src="https://latex.codecogs.com/png.latex?%5Comega"> ocorrerá e, portanto, qual valor de <img src="https://latex.codecogs.com/png.latex?X"> observaremos.</p>
+<p>O resultado elementar e o valor observado da variável são objetos distintos. Observar <img src="https://latex.codecogs.com/png.latex?HT"> fornece o valor <img src="https://latex.codecogs.com/png.latex?X(HT)=1">. Observar <img src="https://latex.codecogs.com/png.latex?TH"> também fornece o valor <img src="https://latex.codecogs.com/png.latex?1">. Ao contar as caras, os dois resultados recebem o mesmo número.</p>
+<p>No formalismo geral, exige-se ainda que a função seja <strong>mensurável</strong>: as imagens inversas dos conjuntos de Borel de <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%20R"> devem pertencer a <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20F">. Essa condição garante que as perguntas formuladas em termos de <img src="https://latex.codecogs.com/png.latex?X"> correspondam a eventos admissíveis. No nosso exemplo, com <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20F=2%5E%5COmega">, ela é satisfeita automaticamente.</p>
+</section>
+<section id="como-recuperar-o-evento-a-partir-de-um-valor-de-x" class="level3">
+<h3 class="anchored" data-anchor-id="como-recuperar-o-evento-a-partir-de-um-valor-de-x">Como recuperar o evento a partir de um valor de <img src="https://latex.codecogs.com/png.latex?X">?</h3>
+<p>Agora podemos perguntar: qual é a probabilidade de <img src="https://latex.codecogs.com/png.latex?X=1">? Para responder, procuramos os resultados do experimento que recebem o valor <img src="https://latex.codecogs.com/png.latex?1">:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0A%5C%7B%5Comega%5Cin%5COmega:X(%5Comega)=1%5C%7D%0A&amp;=%5C%7BHT,TH%5C%7D%5C%5C%0A&amp;=E.%0A%5Cend%7Baligned%7D%0A"></p>
+<p>Esse conjunto é a <strong>imagem inversa</strong> de <img src="https://latex.codecogs.com/png.latex?%5C%7B1%5C%7D"> pela função <img src="https://latex.codecogs.com/png.latex?X">:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AX%5E%7B-1%7D(%5C%7B1%5C%7D)=%5C%7BHT,TH%5C%7D.%0A"></p>
+<p>A notação <img src="https://latex.codecogs.com/png.latex?X%5E%7B-1%7D"> indica aqui uma operação sobre conjuntos. Ela recupera todos os resultados enviados ao conjunto considerado. Não exige que <img src="https://latex.codecogs.com/png.latex?X"> tenha uma função inversa: neste exemplo, dois resultados diferentes são enviados ao mesmo valor <img src="https://latex.codecogs.com/png.latex?1">.</p>
+<div id="fig-variavel-e-evento" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-variavel-e-evento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://lucasofalonso.github.io/posts/teoria-de-probabilidades-para-ml/images/espaco-amostral-e-variavel-aleatoria.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-variavel-e-evento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Fig.&nbsp;1: A variável X associa a cada resultado o número de caras. Os resultados HT e TH formam o evento E, destacado em ocre, e são enviados ao mesmo valor 1. As probabilidades desses dois resultados se somam.
+</figcaption>
+</figure>
+</div>
+<p>Na Fig.&nbsp;1, podemos acompanhar os dois sentidos do raciocínio. A função <img src="https://latex.codecogs.com/png.latex?X"> leva cada resultado ao número de caras. Para calcular a probabilidade de observar <img src="https://latex.codecogs.com/png.latex?1">, identificamos o evento correspondente no espaço amostral e aplicamos a medida <img src="https://latex.codecogs.com/png.latex?P">:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0AP(X=1)%0A&amp;=P%5Cbigl(%5C%7B%5Comega%5Cin%5COmega:X(%5Comega)=1%5C%7D%5Cbigr)%5C%5C%0A&amp;=P%5Cbigl(X%5E%7B-1%7D(%5C%7B1%5C%7D)%5Cbigr)%5C%5C%0A&amp;=P(%5C%7BHT,TH%5C%7D)%5C%5C%0A&amp;=%5Cfrac12.%0A%5Cend%7Baligned%7D%0A"></p>
+<p>A expressão <img src="https://latex.codecogs.com/png.latex?P(X=1)"> abrevia, portanto, a probabilidade de um evento em <img src="https://latex.codecogs.com/png.latex?%5COmega">.</p>
+</section>
+<section id="a-distribuição-de-x-é-induzida-por-p" class="level3">
+<h3 class="anchored" data-anchor-id="a-distribuição-de-x-é-induzida-por-p">A distribuição de <img src="https://latex.codecogs.com/png.latex?X"> é induzida por <img src="https://latex.codecogs.com/png.latex?P"></h3>
+<p>Podemos expressar essas probabilidades diretamente em termos dos valores da variável. Chamamos de <img src="https://latex.codecogs.com/png.latex?P_X"> a <strong>distribuição de probabilidade de <img src="https://latex.codecogs.com/png.latex?X"></strong>. Para um conjunto de Borel <img src="https://latex.codecogs.com/png.latex?A%5Csubseteq%5Cmathbb%20R">,</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0AP_X(A)%0A&amp;=P(X%5Cin%20A)%5C%5C%0A&amp;=P%5Cbigl(%5C%7B%5Comega%5Cin%5COmega:X(%5Comega)%5Cin%20A%5C%7D%5Cbigr)%5C%5C%0A&amp;=P%5Cbigl(X%5E%7B-1%7D(A)%5Cbigr).%0A%5Cend%7Baligned%7D%0A"></p>
+<p>Essa expressão explicita de onde vem a distribuição: primeiro identificamos os resultados enviados a <img src="https://latex.codecogs.com/png.latex?A">; depois calculamos a probabilidade desse evento usando <img src="https://latex.codecogs.com/png.latex?P">.</p>
+<p>Para <img src="https://latex.codecogs.com/png.latex?A=%5C%7B1%5C%7D">, temos</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AP_X(%5C%7B1%5C%7D)=P(X=1)=P(E)=%5Cfrac12.%0A"></p>
+<p>Observe os domínios: <img src="https://latex.codecogs.com/png.latex?P_X"> atribui probabilidades a conjuntos de valores numéricos, enquanto <img src="https://latex.codecogs.com/png.latex?P"> atribui probabilidades aos eventos do espaço amostral original.</p>
+<p>Neste exemplo, os valores possíveis de <img src="https://latex.codecogs.com/png.latex?X"> e suas probabilidades são:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Valor <img src="https://latex.codecogs.com/png.latex?x"></th>
+<th>Evento <img src="https://latex.codecogs.com/png.latex?X%5E%7B-1%7D(%5C%7Bx%5C%7D)"></th>
+<th style="text-align: right;">Probabilidade <img src="https://latex.codecogs.com/png.latex?P_X(%5C%7Bx%5C%7D)"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?0"></td>
+<td><img src="https://latex.codecogs.com/png.latex?%5C%7BTT%5C%7D"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?1/4"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?1"></td>
+<td><img src="https://latex.codecogs.com/png.latex?%5C%7BHT,TH%5C%7D"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?1/2"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?2"></td>
+<td><img src="https://latex.codecogs.com/png.latex?%5C%7BHH%5C%7D"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?1/4"></td>
+</tr>
+</tbody>
+</table>
+<p>Os quatro resultados elementares eram equiprováveis. Os três valores de <img src="https://latex.codecogs.com/png.latex?X"> têm probabilidades diferentes, pois o valor <img src="https://latex.codecogs.com/png.latex?1"> reúne dois desses resultados.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Uma distribuição herdada do modelo">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Uma distribuição herdada do modelo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Uma vez fixados o espaço de probabilidade e a variável <img src="https://latex.codecogs.com/png.latex?X">, sua distribuição fica determinada pela relação <img src="https://latex.codecogs.com/png.latex?P_X(A)=P(X%5E%7B-1%7D(A))">. É nesse sentido que a variável recupera probabilidades já especificadas no modelo.</p>
+<p>Isso não significa que conhecemos essa distribuição em toda aplicação, nem que ela exista como uma verdade independente das hipóteses de modelagem. O modelo pode ser uma aproximação, e suas probabilidades podem precisar ser estimadas a partir de dados.</p>
+</div>
+</div>
+<p>Essa distinção entre resultado do experimento, valor observado e distribuição fornece uma base para, depois, interpretar probabilisticamente os dados que observamos.</p>
+</section>
+<section id="referências-desta-versão" class="level3">
+<h3 class="anchored" data-anchor-id="referências-desta-versão">Referências desta versão</h3>
+<ul>
+<li>Notas manuscritas de Lucas Alonso, reorganizadas para este post.</li>
+<li><a href="https://stat210a.berkeley.edu/fall-2026/reader/probability.html">UC Berkeley, Stat 210A: Probability</a>, para conferir a definição de medida induzida.</li>
+<li><a href="https://www.statlect.com/fundamentals-of-probability/random-variables">Marco Taboga, StatLect: Random variable</a>, para conferir função, realização e mensurabilidade.</li>
+</ul>
+
+
+</section>
+</section>
+
+ ]]></description>
+  <category>probabilidade</category>
+  <category>estatística</category>
+  <category>python</category>
+  <guid>https://lucasofalonso.github.io/posts/teoria-de-probabilidades-para-ml/</guid>
+  <pubDate>Tue, 01 Dec 2026 03:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>
